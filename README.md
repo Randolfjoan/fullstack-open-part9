@@ -246,6 +246,14 @@ It exits **0** only if everything passed.
 > the repository page. A green CI badge is not proof that the code works; the proof
 > here is the local run of the official suites, whose output is recorded in the
 > project ledger.
+>
+> This is not a stylistic choice: the GitHub account that owns this repository
+> **cannot run workflows at all**. Measured on the official repository of part 1
+> (run `48675178554`, 2026-12-10), GitHub answers literally:
+> *"The job was not started because your account is locked due to a billing issue."*
+> The jobs fail in 3-5 seconds with zero steps executed. A badge on such a run says
+> nothing about the code, so the evidence here is the local execution of the same
+> test files.
 
 ## Who did what
 

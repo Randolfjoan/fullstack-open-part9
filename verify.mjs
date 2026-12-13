@@ -47,9 +47,10 @@ const npm = (args, cwd) =>
 
 const MODULES = [
   { dir: 'healthapp', label: 'healthapp (9.1-9.7)' },
-  { dir: join('patientor', 'backend'), label: 'patientor/backend (9.8-9.13, 9.21-9.29)' },
-  { dir: join('patientor', 'frontend'), label: 'patientor/frontend (9.14-9.15, 9.22-9.30)' },
-  { dir: join('flightdiaries', 'backend'), label: 'flightdiaries/backend (9.16)' },
+  { dir: 'courseinfo', label: 'courseinfo (9.15-9.16)' },
+  { dir: join('patientor', 'backend'), label: 'patientor/backend (9.8-9.14, 9.21, 9.23, 9.27)' },
+  { dir: join('patientor', 'frontend'), label: 'patientor/frontend (9.22, 9.24-9.26, 9.28-9.30)' },
+  { dir: join('flightdiaries', 'backend'), label: 'flightdiaries/backend (API for 9.17-9.20)' },
   { dir: join('flightdiaries', 'frontend'), label: 'flightdiaries/frontend (9.17-9.20)' },
 ];
 

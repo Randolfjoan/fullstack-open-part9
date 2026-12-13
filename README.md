@@ -198,9 +198,10 @@ fullstack-open-part9/
 ├── healthapp/                  # exercises 9.1-9.7   (Node + TypeScript + Express)
 ├── patientor/
 │   ├── backend/                 # exercises 9.8-9.14, 9.21, 9.23, 9.27 (Express + TypeScript + CORS)
-│   └── frontend/                # exercises 9.15-9.16, 9.22, 9.24-9.26, 9.28-9.30 (Vite + React + TS)
+│   └── frontend/                # exercises 9.22, 9.24-9.26, 9.28-9.30 (Vite + React + TS)
+├── courseinfo/                  # exercises 9.15-9.16 (Vite + React + TS, Header/Content/Total)
 ├── flightdiaries/
-│   ├── backend/                 # exercise 9.16 (Express + TypeScript + zod)
+│   ├── backend/                 # flight diary API used by exercises 9.17-9.20 (Express + TypeScript + zod)
 │   └── frontend/                # exercises 9.17-9.20 (Vite + React + TypeScript)
 └── tests/                       # the OFFICIAL autograding suites, copied verbatim
     ├── healthapp-tests/         #   11 tests, baseURL http://localhost:3000
@@ -247,13 +248,12 @@ It exits **0** only if everything passed.
 > here is the local run of the official suites, whose output is recorded in the
 > project ledger.
 >
-> This is not a stylistic choice: the GitHub account that owns this repository
-> **cannot run workflows at all**. Measured on the official repository of part 1
-> (run `48675178554`, 2026-12-10), GitHub answers literally:
-> *"The job was not started because your account is locked due to a billing issue."*
-> The jobs fail in 3-5 seconds with zero steps executed. A badge on such a run says
-> nothing about the code, so the evidence here is the local execution of the same
-> test files.
+> The workflows of this repository do run. On 2026-12-11 the Patientor API workflow
+> finished green (run `48900880567`) and the two Playwright workflows failed on
+> `ubuntu-latest`, whose image no longer installs Chromium where Playwright expects
+> it. The same three workflows, pinned to `ubuntu-24.04`, were green on
+> `Randolfjoan/fs-typescript` at `058e400` (2026-12-12 13:49Z). This repository now
+> uses that runner. The local verifier remains the execution of the official suites.
 
 ## Who did what
 
@@ -279,9 +279,9 @@ the `xmain`/`xmaster` branches:
 test files that the official workflows execute, against the same modules and the same
 ports. Two differences are declared explicitly:
 
-1. **Where it runs.** The official autograding runs on `ubuntu-latest` in GitHub Actions
-   on push to `xmain`/`xmaster`; the local verifier runs on this machine (Windows 11,
-   Node 24) with the servers it starts itself.
+1. **Where it runs.** The workflows in this repository run on `ubuntu-24.04` in GitHub
+   Actions on push to `xmain`/`xmaster`; the local verifier runs on this machine
+   (Windows 11, Node 24) with the servers it starts itself.
 2. **One port.** `tests/healthapp-tests/playwright.config.ts` uses
    `baseURL: process.env.HEALTHAPP_BASE_URL ?? 'http://localhost:3000'`. The default is
    the official port. On the machine where this was verified, port 3000 was already

@@ -54,5 +54,17 @@ const isMain = (): boolean => {
 };
 
 if (isMain()) {
-  console.log(calculateExercises([1, 0, 2, 0, 3, 0, 2.5], 2));
+  const target = Number(process.argv[2]);
+  const dailyHours = process.argv.slice(3).map(Number);
+
+  if (
+    process.argv.length < 4 ||
+    !Number.isFinite(target) ||
+    dailyHours.some((hours) => !Number.isFinite(hours))
+  ) {
+    console.error('Usage: npm run calculateExercises <target> <day1> <day2> ...');
+    process.exit(1);
+  }
+
+  console.log(calculateExercises(dailyHours, target));
 }

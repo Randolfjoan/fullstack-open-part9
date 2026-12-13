@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import {
   Box,
@@ -77,6 +77,7 @@ const PatientPage = () => {
   const [entryDescription, setEntryDescription] = useState('');
   const [entrySpecialist, setEntrySpecialist] = useState('');
   const [error, setError] = useState<string | undefined>(undefined);
+  const submitting = useRef(false);
 
   useEffect(() => {
     if (!id) {
@@ -104,9 +105,11 @@ const PatientPage = () => {
   };
 
   const submitEntry = async (): Promise<void> => {
-    if (!patient) {
+    if (!patient || submitting.current) {
       return;
     }
+
+    submitting.current = true;
 
     try {
       await patientService.addEntry(patient.id, {
@@ -124,6 +127,8 @@ const PatientPage = () => {
       setShowAddForm(false);
     } catch (e: unknown) {
       setError(e instanceof Error ? e.message : 'Unknown error');
+    } finally {
+      submitting.current = false;
     }
   };
 
@@ -188,7 +193,7 @@ const PatientPage = () => {
             onChange={({ target }) => setEntrySpecialist(target.value)}
           />
           {error ? <Typography variant="body2">{error}</Typography> : null}
-          <Button variant="contained" onClick={() => void submitEntry()}>
+          <Button type="button" variant="contained" onClick={() => void submitEntry()}>
             Add
           </Button>
         </Box>

@@ -38,5 +38,13 @@ const isMain = (): boolean => {
 };
 
 if (isMain()) {
-  console.log(calculateBmi(180, 74));
+  const height = Number(process.argv[2]);
+  const weight = Number(process.argv[3]);
+
+  if (process.argv.length !== 4 || !Number.isFinite(height) || !Number.isFinite(weight)) {
+    console.error('Usage: npm run calculateBmi <height in cm> <weight in kg>');
+    process.exit(1);
+  }
+
+  console.log(calculateBmi(height, weight));
 }

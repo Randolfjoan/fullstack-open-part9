@@ -1,17 +1,9 @@
 import { Router, type Request, type Response } from 'express';
 
 import patientService from '../services/patientService.js';
-import { Gender, type NewEntry, type PatientFormValues } from '../types.js';
+import { NewPatientSchema, type NewEntry } from '../types.js';
 
 const router = Router();
-
-const REQUIRED_FIELDS: (keyof PatientFormValues)[] = [
-  'name',
-  'dateOfBirth',
-  'ssn',
-  'gender',
-  'occupation',
-];
 
 const isFilled = (value: unknown): boolean =>
   typeof value === 'string' && value.trim() !== '';
@@ -60,23 +52,15 @@ router.get('/', (_req: Request, res: Response) => {
 });
 
 router.post('/', (req: Request, res: Response) => {
-  const body = (req.body ?? {}) as Partial<PatientFormValues>;
+  const parsed = NewPatientSchema.safeParse(req.body);
 
-  const missing = REQUIRED_FIELDS.filter((field) => !isFilled(body[field]));
-
-  if (missing.length > 0) {
-    res.status(400).send({ error: `missing required fields: ${missing.join(', ')}` });
+  if (!parsed.success) {
+    res.status(400).send({ error: parsed.error.issues });
 
     return;
   }
 
-  if (!Object.values(Gender).includes(body.gender as Gender)) {
-    res.status(400).send({ error: 'invalid gender' });
-
-    return;
-  }
-
-  const created = patientService.create(body as PatientFormValues);
+  const created = patientService.create(parsed.data);
 
   res.status(200).json(created);
 });

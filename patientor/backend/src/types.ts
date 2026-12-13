@@ -1,3 +1,5 @@
+import { z } from 'zod';
+
 export interface Diagnosis {
   code: string;
   name: string;
@@ -60,6 +62,12 @@ export interface Patient {
 
 export type NonSensitivePatient = Omit<Patient, 'ssn' | 'entries'>;
 
-export type PatientFormValues = Omit<NonSensitivePatient, 'id'> & {
-  ssn: string;
-};
+export const NewPatientSchema = z.object({
+  name: z.string().trim().min(1),
+  dateOfBirth: z.string().trim().min(1),
+  ssn: z.string().trim().min(1),
+  gender: z.enum([Gender.Male, Gender.Female, Gender.Other]),
+  occupation: z.string().trim().min(1),
+});
+
+export type PatientFormValues = z.infer<typeof NewPatientSchema>;
